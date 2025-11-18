@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmation</title>
+</head>
+<body>
+
+<h2>🎉 Order Confirmation</h2>
+<div id="orderSummary"></div>
+
+<br>
+<button onclick="window.print()">Print Your Order 🖨️</button>
+
+<script>
+const order = JSON.parse(localStorage.getItem("iceCreamOrder"));
+
+if (order) {
+    document.getElementById("orderSummary").innerHTML = `
+        <p>Thank you, <strong>${order.name}</strong>! We got your <strong>${order.flavor}</strong> order.</p>
+        <p><strong>Container:</strong> ${order.container}</p>
+        <p><strong>Toppings:</strong> ${order.toppings.length > 0 ? order.toppings.join(", ") : "None"}</p>
+        <p><strong>Special Instructions:</strong> ${order.instructions || "None"}</p>
+    `;
+} else {
+    document.getElementById("orderSummary").innerHTML =
+        "<p>No order found. Please go back and place an order.</p>";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ice Cream Order Form</title>
+</head>
+<body>
+
+<h2>Ice Cream Order Form 🍦</h2>
+
+<form id="orderForm">
+
+    <!-- Name (required) -->
+    <label>
+        Name:
+        <input type="text" id="name" name="name" required>
+    </label>
+
+    <!-- Flavor (required) -->
+    <label>
+        Flavor:
+        <select id="flavor" name="flavor" required>
+            <option value="">--Select Flavor--</option>
+            <option value="Vanilla">Vanilla</option>
+            <option value="Chocolate">Chocolate</option>
+            <option value="Strawberry">Strawberry</option>
+        </select>
+    </label>
+
+    <!-- Container -->
+    <label>Container:</label>
+    <label><input type="radio" name="container" value="Cup" checked> Cup</label>
+    <label><input type="radio" name="container" value="Cone"> Cone</label>
+
+    <!-- Toppings -->
+    <label>Toppings:</label>
+    <label><input type="checkbox" name="toppings" value="Sprinkles"> Sprinkles</label>
+    <label><input type="checkbox" name="toppings" value="Chocolate Chips"> Chocolate Chips</label>
+    <label><input type="checkbox" name="toppings" value="Caramel Drizzle"> Caramel Drizzle</label>
+
+    <!-- Special Instructions -->
+    <label>
+        Special Instructions:
+        <textarea id="instructions" name="instructions"></textarea>
+    </label>
+
+    <br><br>
+    <button type="submit">Submit Order</button>
+</form>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // prevent default submission
+
+    const name = document.getElementById("name").value.trim();
+    const flavor = document.getElementById("flavor").value;
+
+    // JS validation (additional safety)
+    if (!name) {
+        alert("Please enter your name 😊");
+        return;
+    }
+    if (!flavor) {
+        alert("Please select a flavor 🍦");
+        return;
+    }
+
+    // Container
+    const container = document.querySelector("input[name='container']:checked").value;
+
+    // Toppings
+    const toppings = Array.from(document.querySelectorAll("input[name='toppings']:checked"))
+                          .map(cb => cb.value);
+
+    // Special Instructions
+    const instructions = document.getElementById("instructions").value;
+
+    // Save all data in localStorage
+    const order = { name, flavor, container, toppings, instructions };
+    localStorage.setItem("iceCreamOrder", JSON.stringify(order));
+
+    // Redirect to confirmation page
+    window.location.href = "confirmation.html";
+});
+</script>
+
+</body>
+</html>
